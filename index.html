@@ -352,7 +352,7 @@ footer nav a:hover{color:var(--navy)}
 
 <div id="cookie" role="dialog" aria-label="Cookie-Einstellungen">
  <strong>Cookies und Messung</strong>
- <p style="margin:8px 0 0">Wir möchten mit Google Ads messen, ob Anfragen über unsere Anzeigen kommen. Dafür setzen wir Cookies von Google, aber nur mit Ihrer Zustimmung. Mehr in der <a href="https://maxim-engineering.com/datenschutz/" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
+ <p style="margin:8px 0 0">Wir möchten mit Google Ads und Google Analytics messen, ob Anfragen über unsere Anzeigen kommen. Dafür setzen wir Cookies von Google, aber nur mit Ihrer Zustimmung. Mehr in der <a href="https://maxim-engineering.com/datenschutz/" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
  <div class="btns">
   <button class="btn btn-primary" id="c-yes" type="button">Akzeptieren</button>
   <button class="btn btn-ghost" id="c-no" type="button">Ablehnen</button>
@@ -361,7 +361,7 @@ footer nav a:hover{color:var(--navy)}
 
 <script>
 (function(){
- var AW='AW-18377956367', LEAD='AW-18377956367/tS7MCMq4-OUcEI-4pbtE';
+ var AW='AW-18377956367', LEAD='AW-18377956367/tS7MCMq4-OUcEI-4pbtE', PHONE='AW-18377956367/1-tmCMe9g5IdEI-4pbtE', GA4='G-4BJX8FSNYJ';
  var HOOK='https://hook.eu1.make.com/qvglnd2wu9rxpmngpqi7ktn5wxnv6laa';
  var KEY='maxim_lp_consent';
  window.dataLayer=window.dataLayer||[];
@@ -373,7 +373,7 @@ footer nav a:hover{color:var(--navy)}
   if(loaded)return; loaded=true;
   gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
   var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+AW; document.head.appendChild(s);
-  gtag('js',new Date()); gtag('config',AW,{allow_enhanced_conversions:true});
+  gtag('js',new Date()); gtag('config',AW,{allow_enhanced_conversions:true}); gtag('config',GA4);
  }
  var box=document.getElementById('cookie');
  var c=get();
@@ -384,7 +384,11 @@ footer nav a:hover{color:var(--navy)}
 
  // Telefon-Klick
  [].forEach.call(document.querySelectorAll('a.tel'),function(a){a.addEventListener('click',function(){
-  if(loaded){gtag('event','contact_phone_click',{send_to:AW})}
+  if(loaded){gtag('event','conversion',{send_to:PHONE});gtag('event','contact_phone_click',{send_to:GA4})}
+ })});
+ // WhatsApp-Klick
+ [].forEach.call(document.querySelectorAll('a[href*="wa.me"]'),function(a){a.addEventListener('click',function(){
+  if(loaded){gtag('event','whatsapp_click',{send_to:GA4})}
  })});
 
  // Formular
@@ -401,6 +405,7 @@ footer nav a:hover{color:var(--navy)}
    if(loaded){
     gtag('set','user_data',{email:email||undefined,phone_number:phone});
     gtag('event','conversion',{send_to:LEAD});
+    gtag('event','generate_lead',{send_to:GA4,form_id:'lp_lead'});
    }
    f.reset(); btn.textContent='Gesendet';
    msg.className='form-msg ok';
