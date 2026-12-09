@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strangsanierung in Berlin – MAXIM Engineering, Innungsbetrieb SHK</title>
+<meta name="description" content="Strangsanierung für Mehrfamilienhäuser, WEG und Hausverwaltungen in Berlin. Besichtigung vor Ort, Angebot binnen 24 Stunden danach. Innungsbetrieb SHK Berlin.">
+<link rel="icon" href="https://maxim-engineering.com/favicon.ico">
+<style>
+:root{--navy:#002155;--ink:#10243e;--muted:#5b6778;--line:#e3e8ef;--bg:#f5f7fa;--accent:#0b5cd5;--ok:#1f7a4d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.55;background:#fff}
+a{color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}
+header img{height:38px;width:auto}
+.hdr-phone{font-weight:700;color:var(--navy);text-decoration:none;white-space:nowrap}
+.hdr-phone small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.hero{background:var(--bg);padding:48px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:start}
+h1{font-size:38px;line-height:1.15;color:var(--navy);margin:0 0 16px}
+h2{font-size:28px;color:var(--navy);margin:0 0 18px}
+h3{font-size:18px;margin:0 0 6px;color:var(--navy)}
+.lead{font-size:18px;color:var(--ink);margin:0 0 20px}
+.facts{list-style:none;padding:0;margin:0 0 24px}
+.facts li{padding:6px 0 6px 28px;position:relative}
+.facts li:before{content:"";position:absolute;left:0;top:12px;width:16px;height:9px;border-left:3px solid var(--ok);border-bottom:3px solid var(--ok);transform:rotate(-45deg)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:14px 22px;border-radius:6px;font-weight:700;text-decoration:none;border:2px solid var(--navy);font-size:16px;cursor:pointer}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-ghost{background:#fff;color:var(--navy)}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px;box-shadow:0 6px 24px rgba(0,33,85,.06)}
+form label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+form input,form select,form textarea{width:100%;padding:11px 12px;border:1px solid #c9d2de;border-radius:6px;font:inherit;font-size:15px;background:#fff}
+form textarea{min-height:90px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hp{position:absolute;left:-5000px;height:0;overflow:hidden}
+.consent-note{font-size:12px;color:var(--muted);margin:12px 0}
+form .btn{width:100%;margin-top:6px}
+.form-msg{display:none;padding:14px;border-radius:6px;margin-top:12px;font-size:15px}
+.form-msg.ok{display:block;background:#e8f5ee;color:var(--ok)}
+.form-msg.err{display:block;background:#fdecec;color:#a12626}
+section{padding:56px 0}
+section.alt{background:var(--bg)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px}
+.steps li:before{content:counter(s);display:inline-flex;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;align-items:center;justify-content:center;margin-bottom:10px}
+.muted{color:var(--muted)}
+.cta-band{background:var(--navy);color:#fff;padding:40px 0}
+.cta-band h2{color:#fff}
+.cta-band .btn-primary{background:#fff;color:var(--navy);border-color:#fff}
+.cta-band .btn-ghost{background:transparent;color:#fff;border-color:#fff}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font-weight:700;cursor:pointer;color:var(--navy)}
+footer{padding:28px 0;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+footer a{color:var(--muted);margin-right:16px}
+#cookie{position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.18);padding:18px;z-index:50;display:none;font-size:14px}
+#cookie .btns{margin-top:12px}
+#cookie .btn{padding:10px 16px;font-size:14px}
+.mobile-bar{display:none}
+@media (max-width:860px){
+ .hero .wrap,.grid3,.grid2{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr 1fr}
+ h1{font-size:30px}
+ .hdr-phone small{display:none}
+ .mobile-bar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:20;background:#fff;border-top:1px solid var(--line)}
+ .mobile-bar a{flex:1;text-align:center;padding:14px 8px;font-weight:700;text-decoration:none;color:var(--navy)}
+ .mobile-bar a.call{background:var(--navy);color:#fff}
+ body{padding-bottom:56px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <img src="https://maxim-engineering.com/wp-content/themes/kempner_child/assets/brand/maxim-logo-horizontal.svg" alt="MAXIM Sanitär und Heizung GmbH">
+  <a class="hdr-phone tel" href="tel:+493086328483">030 86328483<small>Mo–Fr 8–17 Uhr</small></a>
+ </div>
+</header>
+
+<div class="hero">
+ <div class="wrap">
+  <div>
+   <h1>Strangsanierung für Mehrfamilienhäuser in Berlin</h1>
+   <p class="lead">Wir erneuern Steigleitungen in Wohn- und Geschäftshäusern. Für WEG, Hausverwaltungen und Eigentümer. Erst sehen wir uns das Haus an, dann bekommen Sie ein Angebot mit klarem Umfang.</p>
+   <ul class="facts">
+    <li>Innungsbetrieb, Mitglied der Innung SHK Berlin</li>
+    <li>Besichtigung vor Ort vor jedem Angebot</li>
+    <li>Angebot binnen 24 Stunden nach der Besichtigung</li>
+    <li>Werktags Antwort innerhalb einer Stunde</li>
+    <li>Austausch alter Bleileitungen</li>
+    <li>Wir sprechen auch Englisch</li>
+   </ul>
+   <div class="btns">
+    <a class="btn btn-primary" href="#anfrage">Besichtigung anfragen</a>
+    <a class="btn btn-ghost tel" href="tel:+493086328483">030 86328483</a>
+   </div>
+  </div>
+
+  <div class="card" id="anfrage">
+   <h3>Besichtigung anfragen</h3>
+   <p class="muted" style="margin:0 0 4px;font-size:14px">Wir melden uns werktags innerhalb einer Stunde.</p>
+   <form id="lead" novalidate>
+    <label for="f-rolle">Ich bin</label>
+    <select id="f-rolle" name="rolle">
+     <option>Hausverwaltung</option>
+     <option>WEG / Beirat</option>
+     <option>Eigentümer/in</option>
+     <option>Sonstiges</option>
+    </select>
+    <div class="row2">
+     <div>
+      <label for="f-objekt">Objekt</label>
+      <select id="f-objekt" name="objekt">
+       <option>Mehrfamilienhaus</option>
+       <option>Wohn- und Geschäftshaus</option>
+       <option>Gewerbeobjekt</option>
+      </select>
+     </div>
+     <div>
+      <label for="f-einheiten">Wohneinheiten</label>
+      <input id="f-einheiten" name="einheiten" inputmode="numeric" placeholder="z. B. 12">
+     </div>
+    </div>
+    <label for="f-ort">Bezirk oder Adresse</label>
+    <input id="f-ort" name="ort" placeholder="z. B. Steglitz">
+    <label for="f-name">Name *</label>
+    <input id="f-name" name="name" autocomplete="name" required>
+    <div class="row2">
+     <div>
+      <label for="f-phone">Telefon *</label>
+      <input id="f-phone" name="phone" type="tel" autocomplete="tel" required>
+     </div>
+     <div>
+      <label for="f-email">E-Mail</label>
+      <input id="f-email" name="email" type="email" autocomplete="email">
+     </div>
+    </div>
+    <label for="f-nachricht">Worum geht es?</label>
+    <textarea id="f-nachricht" name="nachricht" placeholder="z. B. Rohre undicht, Bleileitungen, Sanierung geplant"></textarea>
+    <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <p class="consent-note">Mit dem Absenden willigen Sie ein, dass wir Ihre Angaben zur Bearbeitung der Anfrage verwenden. Details in der <a href="https://maxim-engineering.com/datenschutz/" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
+    <button class="btn btn-primary" type="submit">Anfrage senden</button>
+    <div class="form-msg" id="form-msg" role="status"></div>
+   </form>
+  </div>
+ </div>
+</div>
+
+<section>
+ <div class="wrap">
+  <h2>Wann ist eine Strangsanierung fällig?</h2>
+  <div class="grid3">
+   <div><h3>Undichte Steigleitungen</h3><p>Wasserflecken an Wänden und Decken, Feuchtigkeit in Schächten, wiederkehrende Rohrbrüche.</p></div>
+   <div><h3>Alte Leitungen im Bestand</h3><p>Verzinkte Stahlrohre, Gussrohre oder Bleileitungen, die das Ende ihrer Lebensdauer erreicht haben.</p></div>
+   <div><h3>Trinkwasser</h3><p>Rostiges Wasser, schwacher Druck in oberen Etagen oder auffällige Befunde bei der Trinkwasseruntersuchung.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="alt">
+ <div class="wrap">
+  <h2>So läuft es ab</h2>
+  <ol class="steps">
+   <li><h3>Anfrage</h3><p>Sie rufen an oder schreiben uns. Werktags antworten wir innerhalb einer Stunde.</p></li>
+   <li><h3>Besichtigung</h3><p>Wir sehen uns Schächte, Leitungen und die vorhandene Anlage vor Ort an.</p></li>
+   <li><h3>Angebot</h3><p>Binnen 24 Stunden nach der Besichtigung erhalten Sie ein Angebot mit abgestimmtem Umfang.</p></li>
+   <li><h3>Ausführung</h3><p>Ablauf und Termine stimmen wir vor Beginn mit Verwaltung und Eigentümern ab.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section>
+ <div class="wrap grid2">
+  <div>
+   <h2>Wovon hängen die Kosten ab?</h2>
+   <p>Einen Pauschalpreis pro Strang nennen wir nicht ohne Besichtigung. Die Kosten richten sich nach:</p>
+   <ul>
+    <li>Anzahl der Stränge und Etagen</li>
+    <li>Material und Zustand der vorhandenen Leitungen</li>
+    <li>Zugänglichkeit von Schächten und Leitungswegen</li>
+    <li>Umfang der Arbeiten in Bädern und Küchen</li>
+   </ul>
+   <p>Nach der Besichtigung wissen Sie, was gemacht wird und was es kostet.</p>
+  </div>
+  <div>
+   <h2>Warum MAXIM Engineering</h2>
+   <ul class="facts">
+    <li>Innungsbetrieb SHK Berlin (Mitgliedsnummer 59696)</li>
+    <li>Lösungen, die zur vorhandenen Anlage passen</li>
+    <li>Leistungsumfang wird vor Beginn abgestimmt</li>
+    <li>Ansprechpartner auch auf Englisch</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="alt">
+ <div class="wrap">
+  <h2>Häufige Fragen</h2>
+  <details><summary>Arbeiten Sie für Hausverwaltungen und WEG?</summary><p>Ja. Wir stimmen Besichtigung, Angebot und Ablauf direkt mit der Verwaltung ab und berücksichtigen die Abstimmung in der Eigentümerversammlung.</p></details>
+  <details><summary>Tauschen Sie auch Bleileitungen aus?</summary><p>Ja. Ob und wo im Haus noch Bleileitungen liegen, klären wir bei der Besichtigung.</p></details>
+  <details><summary>Können Bewohner während der Arbeiten im Haus bleiben?</summary><p>Wie die Arbeiten im bewohnten Haus organisiert werden, besprechen wir bei der Besichtigung und im Angebot.</p></details>
+  <details><summary>Übernehmen Sie auch kleine Reparaturen?</summary><p>Nein, Kleinaufträge übernehmen wir nicht. Wir arbeiten an Leitungssystemen von Häusern und Gewerbeobjekten.</p></details>
+ </div>
+</section>
+
+<div class="cta-band">
+ <div class="wrap">
+  <h2>Besichtigung für Ihr Haus anfragen</h2>
+  <p>Mo–Fr 8–17 Uhr. Werktags Antwort innerhalb einer Stunde.</p>
+  <div class="btns">
+   <a class="btn btn-primary" href="#anfrage">Anfrage senden</a>
+   <a class="btn btn-ghost tel" href="tel:+493086328483">030 86328483</a>
+  </div>
+ </div>
+</div>
+
+<footer>
+ <div class="wrap">
+  <p>MAXIM Sanitär und Heizung GmbH · Steglitzer Damm 57a, 12169 Berlin · Innung SHK Berlin 59696</p>
+  <a href="https://maxim-engineering.com/impressum/" target="_blank" rel="noopener">Impressum</a>
+  <a href="https://maxim-engineering.com/datenschutz/" target="_blank" rel="noopener">Datenschutz</a>
+  <a href="#" id="cookie-settings">Cookie-Einstellungen</a>
+ </div>
+</footer>
+
+<div class="mobile-bar">
+ <a class="call tel" href="tel:+493086328483">Anrufen</a>
+ <a href="#anfrage">Anfrage</a>
+</div>
+
+<div id="cookie" role="dialog" aria-label="Cookie-Einstellungen">
+ <strong>Cookies und Messung</strong>
+ <p style="margin:8px 0 0">Wir möchten mit Google Ads messen, ob Anfragen über unsere Anzeigen kommen. Dafür setzen wir Cookies von Google, aber nur mit Ihrer Zustimmung. Mehr in der <a href="https://maxim-engineering.com/datenschutz/" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
+ <div class="btns">
+  <button class="btn btn-primary" id="c-yes" type="button">Akzeptieren</button>
+  <button class="btn btn-ghost" id="c-no" type="button">Ablehnen</button>
+ </div>
+</div>
+
+<script>
+(function(){
+ var AW='AW-18377956367', LEAD='AW-18377956367/tS7MCMq4-OUcEI-4pbtE';
+ var HOOK='https://hook.eu1.make.com/qvglnd2wu9rxpmngpqi7ktn5wxnv6laa';
+ var KEY='maxim_lp_consent';
+ window.dataLayer=window.dataLayer||[];
+ function gtag(){dataLayer.push(arguments);} window.gtag=gtag;
+ var loaded=false;
+ function get(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+ function set(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+ function load(){
+  if(loaded)return; loaded=true;
+  gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+  var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+AW; document.head.appendChild(s);
+  gtag('js',new Date()); gtag('config',AW,{allow_enhanced_conversions:true});
+ }
+ var box=document.getElementById('cookie');
+ var c=get();
+ if(c==='yes'){load()} else if(c!=='no'){box.style.display='block'}
+ document.getElementById('c-yes').onclick=function(){set('yes');box.style.display='none';load()};
+ document.getElementById('c-no').onclick=function(){set('no');box.style.display='none'};
+ document.getElementById('cookie-settings').onclick=function(e){e.preventDefault();box.style.display='block'};
+
+ // Telefon-Klick
+ [].forEach.call(document.querySelectorAll('a.tel'),function(a){a.addEventListener('click',function(){
+  if(loaded){gtag('event','contact_phone_click',{send_to:AW})}
+ })});
+
+ // Formular
+ var f=document.getElementById('lead'), msg=document.getElementById('form-msg');
+ f.addEventListener('submit',function(e){
+  e.preventDefault();
+  msg.className='form-msg'; msg.textContent='';
+  var name=f.name.value.trim(), phone=f.phone.value.trim(), email=f.email.value.trim();
+  if(!name||phone.replace(/\D/g,'').length<6){msg.className='form-msg err';msg.textContent='Bitte Name und Telefonnummer angeben.';return}
+  var data=new URLSearchParams(new FormData(f));
+  data.append('page',location.href.split('#')[0]);
+  var btn=f.querySelector('button[type=submit]'); btn.disabled=true; btn.textContent='Wird gesendet …';
+  fetch(HOOK,{method:'POST',mode:'no-cors',body:data}).then(function(){
+   if(loaded){
+    gtag('set','user_data',{email:email||undefined,phone_number:phone});
+    gtag('event','conversion',{send_to:LEAD});
+   }
+   f.reset(); btn.textContent='Gesendet';
+   msg.className='form-msg ok';
+   msg.textContent='Danke! Ihre Anfrage ist bei uns. Werktags melden wir uns innerhalb einer Stunde.';
+  }).catch(function(){
+   btn.disabled=false; btn.textContent='Anfrage senden';
+   msg.className='form-msg err';
+   msg.textContent='Das hat nicht geklappt. Bitte rufen Sie uns an: 030 86328483.';
+  });
+ });
+})();
+</script>
+</body>
+</html>
