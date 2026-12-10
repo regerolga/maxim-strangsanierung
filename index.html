@@ -391,6 +391,11 @@ footer nav a:hover{color:var(--navy)}
   if(loaded){gtag('event','whatsapp_click',{send_to:GA4})}
  })});
 
+ // Klick-IDs und UTM beim Landen merken (für das Anfragen-Journal)
+ var KEEP=['gclid','gbraid','wbraid','utm_source','utm_medium','utm_campaign','utm_term'];
+ try{var q=new URLSearchParams(location.search);KEEP.forEach(function(k){if(q.get(k))sessionStorage.setItem('lp_'+k,q.get(k))})}catch(e){}
+ function e164(p){p=p.replace(/[^\d+]/g,'');if(p.charAt(0)==='+')return p;if(p.slice(0,2)==='00')return '+'+p.slice(2);if(p.charAt(0)==='0')return '+49'+p.slice(1);return p}
+
  // Formular
  var f=document.getElementById('lead'), msg=document.getElementById('form-msg');
  f.addEventListener('submit',function(e){
@@ -399,11 +404,12 @@ footer nav a:hover{color:var(--navy)}
   var name=f.name.value.trim(), phone=f.phone.value.trim(), email=f.email.value.trim();
   if(!name||phone.replace(/\D/g,'').length<6){msg.className='form-msg err';msg.textContent='Bitte Name und Telefonnummer angeben.';return}
   var data=new URLSearchParams(new FormData(f));
-  data.append('page',location.href.split('#')[0]);
+  data.append('page',location.origin+location.pathname);
+  try{KEEP.forEach(function(k){var v=sessionStorage.getItem('lp_'+k);if(v)data.append(k,v)})}catch(e){}
   var btn=f.querySelector('button[type=submit]'); btn.disabled=true; btn.textContent='Wird gesendet …';
   fetch(HOOK,{method:'POST',mode:'no-cors',body:data}).then(function(){
    if(loaded){
-    gtag('set','user_data',{email:email||undefined,phone_number:phone});
+    gtag('set','user_data',{email:email||undefined,phone_number:e164(phone)});
     gtag('event','conversion',{send_to:LEAD});
     gtag('event','generate_lead',{send_to:GA4,form_id:'lp_lead'});
    }
